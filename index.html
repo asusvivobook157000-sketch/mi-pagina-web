@@ -685,9 +685,8 @@
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
       camera.position.z = 9;
-      scene.add(new THREE.AmbientLight(0xc3a77a, 1.7));
-
-      const keyLight = new THREE.PointLight(0xffd18a, 24, 18);
+      scene.add(new THREE.AmbientLight(0xd2d5d8, 1.7));
+      const keyLight = new THREE.PointLight(0xffffff, 24, 18);
       keyLight.position.set(-1, 2, 4);
       scene.add(keyLight);
 
@@ -696,14 +695,28 @@
 
       const pole = new THREE.Group();
       artwork.add(pole);
+      const mountMaterial = new THREE.MeshStandardMaterial({
+        color: 0x17191b,
+        metalness: .82,
+        roughness: .24
+      });
+      const mount = new THREE.Mesh(new THREE.BoxGeometry(.2, 2.8, .16), mountMaterial);
+      mount.position.set(.42, 0, -.2);
+      pole.add(mount);
+      [-.82, .82].forEach((height) => {
+        const bracket = new THREE.Mesh(new THREE.BoxGeometry(.42, .13, .18), mountMaterial);
+        bracket.position.set(.25, height, -.12);
+        pole.add(bracket);
+      });
+
       const poleBody = new THREE.Mesh(
         new THREE.CylinderGeometry(.2, .2, 2.35, 40),
         new THREE.MeshStandardMaterial({
-          color: 0x98703a,
-          metalness: .78,
-          roughness: .26,
-          emissive: 0x38220b,
-          emissiveIntensity: .25
+          color: 0xd5d8db,
+          metalness: .72,
+          roughness: .2,
+          emissive: 0x181a1c,
+          emissiveIntensity: .08
         })
       );
       pole.add(poleBody);
@@ -721,19 +734,17 @@
       const spiral = new THREE.Mesh(
         new THREE.TubeGeometry(new THREE.CatmullRomCurve3(spiralPoints), 240, .045, 8, false),
         new THREE.MeshStandardMaterial({
-          color: 0xf0cd8b,
-          metalness: .65,
-          roughness: .24,
-          emissive: 0x6a4414,
-          emissiveIntensity: .2
+          color: 0x111315,
+          metalness: .4,
+          roughness: .22
         })
       );
       pole.add(spiral);
 
       const capMaterial = new THREE.MeshStandardMaterial({
-        color: 0xd7ad68,
-        metalness: .8,
-        roughness: .22
+        color: 0x202326,
+        metalness: .86,
+        roughness: .18
       });
       [-1.22, 1.22].forEach((height) => {
         const cap = new THREE.Mesh(new THREE.TorusGeometry(.23, .035, 12, 48), capMaterial);
