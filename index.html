@@ -50,7 +50,7 @@
       place-items: center;
       background: radial-gradient(ellipse at 50% 46%, #25231e 0%, #11110f 52%, #090908 100%);
       perspective: 1200px;
-      animation: intro-dismiss .7s cubic-bezier(.72, 0, .8, .2) 1.8s forwards;
+      animation: intro-dismiss .62s cubic-bezier(.72, 0, .8, .2) 2.35s forwards;
     }
     .page-intro::before {
       position: absolute;
@@ -62,32 +62,46 @@
     }
     .page-intro::after {
       position: absolute;
-      top: 0;
-      bottom: 0;
-      left: -45%;
-      width: 35%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,.82), rgba(239,211,155,.45), transparent);
+      top: 50%;
+      left: 50%;
+      width: 8vmin;
+      aspect-ratio: 1;
+      border: 1px solid rgba(255,248,225,.9);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,.94) 0%, rgba(239,211,155,.75) 17%, rgba(215,173,104,.2) 46%, transparent 72%);
       content: "";
       opacity: 0;
-      transform: skewX(-18deg);
-      animation: intro-sweep .58s ease-out 1.25s forwards;
+      box-shadow: 0 0 24px rgba(239,211,155,.8), inset 0 0 18px rgba(255,255,255,.6);
+      transform: translate(-50%, -50%) scale(.12);
+      animation: intro-light-expand .95s cubic-bezier(.16,1,.3,1) 1.95s forwards;
     }
     .intro-lockup {
       position: relative;
       z-index: 1;
       display: grid;
       justify-items: center;
-      gap: 13px;
+      gap: 9px;
       transform-style: preserve-3d;
-      animation: intro-arrive 1.05s cubic-bezier(.2,.8,.2,1) both, intro-zoom-through .6s cubic-bezier(.65,0,.9,.4) 1.65s forwards;
+      animation: intro-arrive 1.05s cubic-bezier(.2,.8,.2,1) both, intro-zoom-through .6s cubic-bezier(.65,0,.9,.4) 2.1s forwards;
     }
     .intro-logo {
-      width: clamp(112px, 22vw, 164px);
+      width: clamp(220px, 42vw, 340px);
       overflow: visible;
       filter: grayscale(1) brightness(.42);
       opacity: 0;
       transform: rotateY(38deg) rotateX(-12deg) scale(.72);
-      animation: intro-color .9s cubic-bezier(.2,.8,.2,1) .18s forwards, intro-logo-flare .65s ease-out 1.22s both;
+      animation: intro-color .9s cubic-bezier(.2,.8,.2,1) .18s forwards;
+    }
+    .intro-outline-glow {
+      fill: none;
+      stroke: #fff6dc;
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 4;
+      filter: drop-shadow(0 0 5px rgba(255,239,197,.95));
+      animation: intro-outline-draw .82s cubic-bezier(.2,.75,.2,1) 1.12s forwards, intro-outline-flare .55s ease-out 1.95s both;
     }
     .intro-wordmark {
       color: var(--paper);
@@ -133,11 +147,6 @@
       55% { filter: grayscale(.35) brightness(.85); opacity: 1; }
       100% { filter: grayscale(0) brightness(1.08); opacity: 1; transform: rotateY(0) rotateX(0) scale(1); }
     }
-    @keyframes intro-logo-flare {
-      0% { filter: drop-shadow(0 0 0 rgba(239,211,155,0)); }
-      42% { filter: drop-shadow(0 0 28px rgba(239,211,155,.95)); }
-      100% { filter: drop-shadow(0 0 9px rgba(239,211,155,.25)); }
-    }
     @keyframes intro-wordmark-in {
       to { opacity: 1; transform: translateY(0) translateZ(0); }
     }
@@ -148,10 +157,21 @@
       45% { opacity: 1; }
       100% { opacity: .42; transform: scale(1.2); }
     }
-    @keyframes intro-sweep {
-      0% { left: -45%; opacity: 0; }
-      20% { opacity: 1; }
-      100% { left: 115%; opacity: 0; }
+    @keyframes intro-outline-draw {
+      0% { stroke-dashoffset: 1000; opacity: 0; }
+      8% { opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 1; }
+    }
+    @keyframes intro-outline-flare {
+      0% { filter: drop-shadow(0 0 5px rgba(255,239,197,.95)); stroke: #fff6dc; }
+      45% { filter: drop-shadow(0 0 22px rgba(255,239,197,1)); stroke: #fff; }
+      100% { filter: drop-shadow(0 0 8px rgba(239,211,155,.7)); stroke: #efd39b; }
+    }
+    @keyframes intro-light-expand {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(.12); }
+      12% { opacity: 1; }
+      55% { opacity: .58; }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(24); }
     }
     @keyframes intro-zoom-through {
       to { opacity: 0; filter: blur(8px); transform: translateZ(520px) scale(1.28); }
@@ -566,39 +586,57 @@
 <body class="intro-active">
   <div class="page-intro" aria-hidden="true">
     <div class="intro-lockup">
-      <svg class="intro-logo" viewBox="0 0 128 160" fill="none">
+      <svg class="intro-logo" viewBox="0 0 280 300" fill="none" aria-hidden="true">
         <defs>
-          <linearGradient id="intro-steel" x1="42" y1="0" x2="86" y2="0" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#777b80"/>
-            <stop offset=".22" stop-color="#f8f8f5"/>
-            <stop offset=".55" stop-color="#bfc2c4"/>
-            <stop offset=".82" stop-color="#fafaf8"/>
-            <stop offset="1" stop-color="#686c70"/>
+          <linearGradient id="intro-gold" x1="25" y1="25" x2="250" y2="270" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#fff0bd"/>
+            <stop offset=".28" stop-color="#bd8740"/>
+            <stop offset=".52" stop-color="#ffe4a0"/>
+            <stop offset=".76" stop-color="#9f6b2b"/>
+            <stop offset="1" stop-color="#f5d894"/>
           </linearGradient>
-          <linearGradient id="intro-cap" x1="39" y1="0" x2="89" y2="0" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#0b0c0d"/>
-            <stop offset=".48" stop-color="#55595d"/>
-            <stop offset=".7" stop-color="#202225"/>
-            <stop offset="1" stop-color="#050606"/>
+          <linearGradient id="intro-steel" x1="105" y1="49" x2="174" y2="162" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#fffdf7"/>
+            <stop offset=".42" stop-color="#d8d1c2"/>
+            <stop offset="1" stop-color="#9e9481"/>
           </linearGradient>
-          <pattern id="intro-stripes" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <rect width="30" height="15" fill="#f3f3f0"/>
-            <rect y="15" width="30" height="15" fill="#111315"/>
-          </pattern>
-          <clipPath id="intro-pole-clip"><rect x="43" y="37" width="42" height="86" rx="18"/></clipPath>
+          <linearGradient id="intro-skin" x1="112" y1="82" x2="161" y2="141" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#f6e5c4"/>
+            <stop offset="1" stop-color="#bd8740"/>
+          </linearGradient>
+          <filter id="intro-badge-shadow" x="0" y="0" width="280" height="300" filterUnits="userSpaceOnUse">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+            <feOffset dy="5"/>
+            <feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer>
+            <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <path id="intro-badge-shape" d="M140 14C157 26 174 26 192 20c9 17 25 22 46 21-4 18 7 32 26 42-14 16-12 32 3 47-15 14-15 30-1 46-18 14-21 31-13 46-21 7-30 23-32 41-23-7-43 2-59 22-14-11-30-11-44 0-16-20-36-29-59-22-2-18-11-34-32-41 8-15 5-32-13-46 14-16 14-32-1-46 15-15 17-31 3-47 19-10 30-24 26-42 21 1 37-4 46-21 18 6 35 6 52-6Z"/>
+          <clipPath id="intro-badge-clip"><use href="#intro-badge-shape"/></clipPath>
         </defs>
-        <ellipse cx="65" cy="151" rx="35" ry="5" fill="#d7ad68" fill-opacity=".2"/>
-        <rect x="96" y="26" width="11" height="111" rx="2" fill="#111315" stroke="#797d81" stroke-width="2"/>
-        <path d="M78 48h23v8H78m0 54h23v8H78" fill="url(#intro-cap)" stroke="#a9adb0" stroke-width="2"/>
-        <circle cx="101.5" cy="34" r="2" fill="#d8dadc"/>
-        <circle cx="101.5" cy="128" r="2" fill="#d8dadc"/>
-        <path d="M39 39c0-13 10-23 23-23s23 10 23 23v6H39v-6Z" fill="url(#intro-cap)" stroke="#aeb2b5" stroke-width="2"/>
-        <rect x="36" y="41" width="52" height="11" rx="4" fill="url(#intro-cap)" stroke="#c6c8c9" stroke-width="2"/>
-        <rect x="43" y="37" width="42" height="86" rx="18" fill="url(#intro-steel)"/>
-        <rect x="43" y="37" width="42" height="86" fill="url(#intro-stripes)" clip-path="url(#intro-pole-clip)"/>
-        <path d="M49 44v72" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
-        <rect x="36" y="111" width="52" height="11" rx="4" fill="url(#intro-cap)" stroke="#c6c8c9" stroke-width="2"/>
-        <path d="M39 119h46v7c0 13-10 23-23 23s-23-10-23-23v-7Z" fill="url(#intro-cap)" stroke="#aeb2b5" stroke-width="2"/>
+        <use href="#intro-badge-shape" fill="#11110f" stroke="url(#intro-gold)" stroke-width="5" filter="url(#intro-badge-shadow)"/>
+        <path d="M140 31c16 10 32 10 47 5 9 14 23 18 40 18-3 15 6 27 20 36-11 13-10 27 2 39-12 12-12 26 0 39-14 12-16 27-9 40-17 6-25 19-27 35-19-6-36 2-49 18-13-9-27-9-40 0-13-16-30-24-49-18-2-16-10-29-27-35 7-13 5-28-9-40 12-13 12-27 0-39 12-12 13-26 2-39 14-9 23-21 20-36 17 0 31-4 40-18 15 5 31 5 47-5Z" stroke="url(#intro-gold)" stroke-opacity=".62" stroke-width="1.5"/>
+        <path class="intro-outline-glow" d="M140 14C157 26 174 26 192 20c9 17 25 22 46 21-4 18 7 32 26 42-14 16-12 32 3 47-15 14-15 30-1 46-18 14-21 31-13 46-21 7-30 23-32 41-23-7-43 2-59 22-14-11-30-11-44 0-16-20-36-29-59-22-2-18-11-34-32-41 8-15 5-32-13-46 14-16 14-32-1-46 15-15 17-31 3-47 19-10 30-24 26-42 21 1 37-4 46-21 18 6 35 6 52-6Z" pathLength="1000"/>
+        <g clip-path="url(#intro-badge-clip)">
+          <path d="M106 103c-10-19-7-43 8-56 12-11 30-14 43-8 17 0 29 13 30 29 1 13-5 25-13 34-10-13-23-20-39-18-12 1-21 8-29 19Z" fill="url(#intro-steel)" stroke="url(#intro-gold)" stroke-width="2"/>
+          <path d="M108 78c10-21 29-29 47-23 9 2 17 8 21 17-17-7-31-3-42 7 15-5 29-2 39 7-14-3-25 0-35 9" stroke="#fffdf7" stroke-width="3" stroke-linecap="round"/>
+          <path d="M115 87c14-10 37-10 51 0l-4 34c-2 14-11 23-22 28-11-5-20-14-22-28l-3-34Z" fill="url(#intro-skin)" stroke="#b88a4b" stroke-width="2"/>
+          <path d="M113 96h21c4 0 7 3 7 7v7c0 5-3 8-8 8h-12c-5 0-8-3-8-8v-7c0-4 0-7 0-7Zm32 0h21c0 0 1 3 1 7v7c0 5-3 8-8 8h-12c-5 0-8-3-8-8v-7c0-4 2-7 6-7Z" fill="#11110f" stroke="url(#intro-gold)" stroke-width="3"/>
+          <path d="M139 103h5m-2 9-5 17 8 2" stroke="url(#intro-gold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M118 121c6-7 14-8 22-2 8-6 16-5 22 2-4 8-12 10-22 5-10 5-18 3-22-5Z" fill="#171513" stroke="url(#intro-gold)" stroke-width="1.5"/>
+          <path d="M113 123c7 5 15 6 22 1l5-3 5 3c7 5 15 4 22-1-2 19-9 37-27 53-18-16-25-34-27-53Z" fill="#f2efe7" stroke="url(#intro-gold)" stroke-width="2"/>
+          <path d="M123 137c3 7 6 12 11 16m23-16c-3 7-6 12-11 16m-6 6v5" stroke="#b88a4b" stroke-width="2" stroke-linecap="round"/>
+          <g stroke="url(#intro-gold)" stroke-width="3" stroke-linecap="round">
+            <circle cx="69" cy="143" r="9"/>
+            <circle cx="85" cy="158" r="9"/>
+            <path d="m76 150 31-35M79 154l-29 28"/>
+          </g>
+          <g transform="rotate(24 208 146)" stroke="url(#intro-gold)" stroke-width="2.5" stroke-linejoin="round">
+            <rect x="201" y="116" width="17" height="62" rx="3" fill="#151513"/>
+            <path d="M201 123h-8m8 8h-8m8 8h-8m8 8h-8m8 8h-8m8 8h-8m8 8h-8"/>
+          </g>
+          <path d="M102 199h76m-66 8h56" stroke="url(#intro-gold)" stroke-width="2" stroke-linecap="round"/>
+          <text x="140" y="232" fill="url(#intro-gold)" font-family="Georgia,serif" font-size="21" font-weight="700" letter-spacing="4" text-anchor="middle">N &amp; O</text>
+        </g>
       </svg>
       <span class="intro-wordmark">NAVAJA &amp; ORO</span>
       <span class="intro-caption">BARBERÍA DE AUTOR</span>
