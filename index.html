@@ -40,6 +40,125 @@
       font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
     }
+    body.intro-active { overflow: hidden; }
+    .page-intro {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      display: grid;
+      overflow: hidden;
+      place-items: center;
+      background: radial-gradient(ellipse at 50% 46%, #25231e 0%, #11110f 52%, #090908 100%);
+      perspective: 1200px;
+      animation: intro-dismiss .7s cubic-bezier(.72, 0, .8, .2) 1.8s forwards;
+    }
+    .page-intro::before {
+      position: absolute;
+      inset: -35%;
+      background: radial-gradient(ellipse, rgba(215,173,104,.2), transparent 58%);
+      content: "";
+      opacity: 0;
+      animation: intro-aura 1.6s ease-out .15s forwards;
+    }
+    .page-intro::after {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -45%;
+      width: 35%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.82), rgba(239,211,155,.45), transparent);
+      content: "";
+      opacity: 0;
+      transform: skewX(-18deg);
+      animation: intro-sweep .58s ease-out 1.25s forwards;
+    }
+    .intro-lockup {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      justify-items: center;
+      gap: 13px;
+      transform-style: preserve-3d;
+      animation: intro-arrive 1.05s cubic-bezier(.2,.8,.2,1) both, intro-zoom-through .6s cubic-bezier(.65,0,.9,.4) 1.65s forwards;
+    }
+    .intro-logo {
+      width: clamp(112px, 22vw, 164px);
+      overflow: visible;
+      filter: grayscale(1) brightness(.42);
+      opacity: 0;
+      transform: rotateY(38deg) rotateX(-12deg) scale(.72);
+      animation: intro-color .9s cubic-bezier(.2,.8,.2,1) .18s forwards, intro-logo-flare .65s ease-out 1.22s both;
+    }
+    .intro-wordmark {
+      color: var(--paper);
+      font: 600 clamp(1.15rem, 3vw, 1.55rem)/1 var(--serif);
+      letter-spacing: .14em;
+      opacity: 0;
+      transform: translateY(12px) translateZ(-25px);
+      animation: intro-wordmark-in .55s ease-out .55s forwards;
+    }
+    .intro-caption {
+      color: var(--gold);
+      font-size: .58rem;
+      font-weight: 700;
+      letter-spacing: .3em;
+      opacity: 0;
+      animation: intro-wordmark-in .5s ease-out .72s forwards;
+    }
+    .intro-loading {
+      width: 142px;
+      height: 2px;
+      margin-top: 11px;
+      overflow: hidden;
+      background: rgba(242,239,231,.16);
+      opacity: 0;
+      animation: intro-loading-in .25s ease-out .65s forwards;
+    }
+    .intro-loading::after {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: var(--gold-light);
+      content: "";
+      transform: scaleX(0);
+      transform-origin: left;
+      animation: intro-loading-fill 1.25s cubic-bezier(.5,0,.2,1) .65s forwards;
+    }
+    @keyframes intro-arrive {
+      from { transform: translateZ(-180px) rotateY(18deg) scale(.82); }
+      to { transform: translateZ(0) rotateY(0) scale(1); }
+    }
+    @keyframes intro-color {
+      0% { filter: grayscale(1) brightness(.42); opacity: 0; transform: rotateY(38deg) rotateX(-12deg) scale(.72); }
+      55% { filter: grayscale(.35) brightness(.85); opacity: 1; }
+      100% { filter: grayscale(0) brightness(1.08); opacity: 1; transform: rotateY(0) rotateX(0) scale(1); }
+    }
+    @keyframes intro-logo-flare {
+      0% { filter: drop-shadow(0 0 0 rgba(239,211,155,0)); }
+      42% { filter: drop-shadow(0 0 28px rgba(239,211,155,.95)); }
+      100% { filter: drop-shadow(0 0 9px rgba(239,211,155,.25)); }
+    }
+    @keyframes intro-wordmark-in {
+      to { opacity: 1; transform: translateY(0) translateZ(0); }
+    }
+    @keyframes intro-loading-in { to { opacity: 1; } }
+    @keyframes intro-loading-fill { to { transform: scaleX(1); } }
+    @keyframes intro-aura {
+      0% { opacity: 0; transform: scale(.65); }
+      45% { opacity: 1; }
+      100% { opacity: .42; transform: scale(1.2); }
+    }
+    @keyframes intro-sweep {
+      0% { left: -45%; opacity: 0; }
+      20% { opacity: 1; }
+      100% { left: 115%; opacity: 0; }
+    }
+    @keyframes intro-zoom-through {
+      to { opacity: 0; filter: blur(8px); transform: translateZ(520px) scale(1.28); }
+    }
+    @keyframes intro-dismiss {
+      to { opacity: 0; visibility: hidden; }
+    }
     .scroll-progress {
       position: fixed;
       z-index: 6;
@@ -375,6 +494,8 @@
     .hours-row:nth-of-type(4) { --reveal-delay: 240ms; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .page-intro { display: none; }
+      body.intro-active { overflow: auto; }
       .hero::before, .hero-content, .hero-stamp { animation: none !important; }
       .reveal { opacity: 1; transform: none; }
     }
@@ -442,7 +563,48 @@
     }
   </style>
 </head>
-<body>
+<body class="intro-active">
+  <div class="page-intro" aria-hidden="true">
+    <div class="intro-lockup">
+      <svg class="intro-logo" viewBox="0 0 128 160" fill="none">
+        <defs>
+          <linearGradient id="intro-steel" x1="42" y1="0" x2="86" y2="0" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#777b80"/>
+            <stop offset=".22" stop-color="#f8f8f5"/>
+            <stop offset=".55" stop-color="#bfc2c4"/>
+            <stop offset=".82" stop-color="#fafaf8"/>
+            <stop offset="1" stop-color="#686c70"/>
+          </linearGradient>
+          <linearGradient id="intro-cap" x1="39" y1="0" x2="89" y2="0" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#0b0c0d"/>
+            <stop offset=".48" stop-color="#55595d"/>
+            <stop offset=".7" stop-color="#202225"/>
+            <stop offset="1" stop-color="#050606"/>
+          </linearGradient>
+          <pattern id="intro-stripes" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="30" height="15" fill="#f3f3f0"/>
+            <rect y="15" width="30" height="15" fill="#111315"/>
+          </pattern>
+          <clipPath id="intro-pole-clip"><rect x="43" y="37" width="42" height="86" rx="18"/></clipPath>
+        </defs>
+        <ellipse cx="65" cy="151" rx="35" ry="5" fill="#d7ad68" fill-opacity=".2"/>
+        <rect x="96" y="26" width="11" height="111" rx="2" fill="#111315" stroke="#797d81" stroke-width="2"/>
+        <path d="M78 48h23v8H78m0 54h23v8H78" fill="url(#intro-cap)" stroke="#a9adb0" stroke-width="2"/>
+        <circle cx="101.5" cy="34" r="2" fill="#d8dadc"/>
+        <circle cx="101.5" cy="128" r="2" fill="#d8dadc"/>
+        <path d="M39 39c0-13 10-23 23-23s23 10 23 23v6H39v-6Z" fill="url(#intro-cap)" stroke="#aeb2b5" stroke-width="2"/>
+        <rect x="36" y="41" width="52" height="11" rx="4" fill="url(#intro-cap)" stroke="#c6c8c9" stroke-width="2"/>
+        <rect x="43" y="37" width="42" height="86" rx="18" fill="url(#intro-steel)"/>
+        <rect x="43" y="37" width="42" height="86" fill="url(#intro-stripes)" clip-path="url(#intro-pole-clip)"/>
+        <path d="M49 44v72" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+        <rect x="36" y="111" width="52" height="11" rx="4" fill="url(#intro-cap)" stroke="#c6c8c9" stroke-width="2"/>
+        <path d="M39 119h46v7c0 13-10 23-23 23s-23-10-23-23v-7Z" fill="url(#intro-cap)" stroke="#aeb2b5" stroke-width="2"/>
+      </svg>
+      <span class="intro-wordmark">NAVAJA &amp; ORO</span>
+      <span class="intro-caption">BARBERÍA DE AUTOR</span>
+      <span class="intro-loading"></span>
+    </div>
+  </div>
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
   <header>
     <nav class="nav wrap" aria-label="Navegación principal">
@@ -615,6 +777,23 @@
     </div>
   </div>
   <script>
+    const pageIntro = document.querySelector(".page-intro");
+    const finishIntro = () => {
+      document.body.classList.remove("intro-active");
+      pageIntro.remove();
+    };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finishIntro();
+    } else {
+      const introFallback = window.setTimeout(finishIntro, 3200);
+      pageIntro.addEventListener("animationend", (event) => {
+        if (event.target === pageIntro && event.animationName === "intro-dismiss") {
+          window.clearTimeout(introFallback);
+          finishIntro();
+        }
+      });
+    }
+
     const menuToggle = document.querySelector(".menu-toggle");
     const navLinks = document.querySelector(".nav-links");
     menuToggle.addEventListener("click", () => {
